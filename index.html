@@ -1,311 +1,804 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoLoSy Gold - النسخة المفتوحة</title>
-    <style>
-        :root {
-            --bg: #000; --card: #111; --text: #fff; --accent: #d4af37;
-            --gold-gradient: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            --success: #28a745; --danger: #dc3545;
-        }
-
-        /* الثيمات */
-        body.theme-gold { --bg: #000; --card: #111; --text: #fff; --accent: #d4af37; }
-        body.theme-green { --bg: #064e3b; --card: #065f46; --text: #fff; --accent: #34d399; }
-        body.theme-pink { --bg: #fff1f2; --card: #ffffff; --text: #881337; --accent: #fb7185; }
-        body.theme-blue { --bg: #0f172a; --card: #1e293b; --text: #fff; --accent: #38bdf8; }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            background-color: var(--bg); color: var(--text);
-            padding: 15px; margin: 0; text-align: center; transition: 0.5s;
-        }
-
-        .glass-card {
-            background: var(--card); border-radius: 20px; padding: 20px;
-            margin-bottom: 20px; border: 2px solid var(--accent);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .balance-value { 
-            font-size: 50px; font-weight: 900; margin: 10px 0; 
-            background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        body.theme-green .balance-value, body.theme-pink .balance-value, body.theme-blue .balance-value {
-            -webkit-text-fill-color: var(--accent);
-        }
-
-        .positive-note {
-            background: rgba(212, 175, 55, 0.1);
-            border-right: 5px solid var(--accent);
-            padding: 10px; margin: 15px 0; font-size: 13px;
-            color: var(--accent); font-style: italic; border-radius: 5px; text-align: right;
-        }
-
-        input, select {
-            width: 90%; padding: 12px; margin: 8px 0; border-radius: 12px;
-            background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--accent); font-size: 16px; outline: none;
-        }
-
-        .btn-gold { 
-            background: var(--gold-gradient); color: #000; font-weight: bold; 
-            border: none; padding: 15px; border-radius: 12px; width: 100%; cursor: pointer; font-size: 16px; 
-        }
-        body.theme-green .btn-gold, body.theme-pink .btn-gold, body.theme-blue .btn-gold {
-            background: var(--accent); color: var(--bg);
-        }
-
-        .mic-btn {
-            background: var(--accent); width: 75px; height: 75px; border-radius: 50%; 
-            margin: 10px auto; display: flex; align-items: center; justify-content: center; font-size: 35px;
-            border: 3px solid #000; color: #000; cursor: pointer; box-shadow: 0 0 20px var(--accent);
-        }
-        .mic-active { background: var(--danger) !important; animation: pulse 1s infinite; color: white; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 12px; border-bottom: 1px solid rgba(212,175,55,0.2); font-size: 14px; }
-
-        .settings-panel { display: none; text-align: right; background: var(--card); padding: 20px; border-radius: 20px; border: 2px solid var(--accent); margin-bottom: 20px; }
-        .active { display: block; animation: slideDown 0.3s; }
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* الطباعة */
-        @media print {
-            .no-print, #quickVoiceBtn, #helpModal { display: none !important; }
-            body { background: white !important; color: black !important; font-family: 'Arial', sans-serif; padding: 0; margin: 0; }
-            .glass-card { background: white !important; border: 2px solid black !important; color: black !important; box-shadow: none !important; border-radius: 10px !important; padding: 15px !important; }
-            .balance-value { -webkit-text-fill-color: black !important; color: black !important; font-size: 35pt !important; font-weight: bold !important; text-align: center !important; display: block !important; }
-            table { width: 100% !important; border-collapse: collapse !important; margin-top: 20px !important; }
-            th { background-color: #eeeeee !important; border: 1px solid black !important; color: black !important; padding: 10px !important; }
-            td { border: 1px solid #cccccc !important; color: black !important; padding: 10px !important; text-align: center !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoLoSy Gold</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#000;--card:#111;--text:#fff;--accent:#d4af37;--gold-gradient:linear-gradient(45deg,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c);--success:#28a745;--danger:#dc3545}
+body.theme-gold{--bg:#000;--card:#111;--text:#fff;--accent:#d4af37}
+body.theme-green{--bg:#064e3b;--card:#065f46;--text:#fff;--accent:#34d399}
+body.theme-pink{--bg:#fff1f2;--card:#ffffff;--text:#881337;--accent:#e11d48}
+body.theme-blue{--bg:#0f172a;--card:#1e293b;--text:#fff;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background-color:var(--bg);color:var(--text);padding:15px;margin:0;text-align:center;transition:.5s}
+#appContent{max-width:760px;margin:auto}
+.glass-card{background:var(--card);border-radius:20px;padding:20px;margin-bottom:20px;border:2px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.balance-value{font-size:50px;font-weight:900;margin:10px 0;background:var(--gold-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr}
+body.theme-green .balance-value,body.theme-pink .balance-value,body.theme-blue .balance-value{-webkit-text-fill-color:var(--accent)}
+.positive-note{background:rgba(212,175,55,.1);border-right:5px solid var(--accent);padding:10px;margin:15px 0;font-size:13px;color:var(--accent);font-style:italic;border-radius:5px;text-align:right}
+input,select{width:90%;padding:12px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--accent);font-size:16px;outline:none;font-family:inherit}
+select option{background:var(--card);color:var(--text)}
+.btn-gold{background:var(--gold-gradient);color:#000;font-weight:bold;border:none;padding:15px;border-radius:12px;width:100%;cursor:pointer;font-size:16px;font-family:inherit}
+body.theme-green .btn-gold,body.theme-pink .btn-gold,body.theme-blue .btn-gold{background:var(--accent);color:var(--bg)}
+.btn-sm{background:none;border:1px solid var(--accent);color:var(--accent);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;margin:4px;font-family:inherit}
+.btn-sm.on{background:var(--accent);color:var(--bg);font-weight:bold}
+.mic-btn{background:var(--accent);width:75px;height:75px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:35px;border:3px solid #000;color:#000;cursor:pointer;box-shadow:0 0 20px var(--accent)}
+.mic-active{background:var(--danger)!important;animation:pulse 1s infinite;color:#fff}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:10px 6px;border-bottom:1px solid rgba(212,175,55,.2);font-size:14px}
+.settings-panel{display:none;text-align:right;background:var(--card);padding:20px;border-radius:20px;border:2px solid var(--accent);margin-bottom:20px}
+.active{display:block;animation:slideDown .3s}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.heard{background:rgba(212,175,55,.12);border:1px dashed var(--accent);border-radius:12px;padding:10px;margin:6px 0;font-size:14px;text-align:right;display:none}
+.heard b{color:var(--accent)}
+.sum3{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;font-size:14px;margin:10px 0}
+.sum3 div{flex:1;min-width:90px;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:8px}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.inc{color:var(--success)}.exp{color:var(--danger)}
+.rowbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:30000;display:none;max-width:90%}
+@media print{
+ .no-print,#quickVoiceBtn,#helpModal,#toast{display:none!important}
+ body{background:#fff!important;color:#000!important;font-family:Arial,sans-serif;padding:0;margin:0}
+ .glass-card{background:#fff!important;border:2px solid #000!important;color:#000!important;box-shadow:none!important;border-radius:10px!important;padding:15px!important}
+ .balance-value{-webkit-text-fill-color:#000!important;color:#000!important;font-size:35pt!important;font-weight:bold!important;text-align:center!important;display:block!important;background:none!important}
+ table{width:100%!important;border-collapse:collapse!important;margin-top:20px!important}
+ th{background:#eee!important;border:1px solid #000!important;color:#000!important;padding:10px!important}
+ td{border:1px solid #ccc!important;color:#000!important;padding:10px!important;text-align:center!important}
+ .inc,.exp{color:#000!important}
+ body.pr-report #appContent>*:not(#reportCard){display:none!important}
+ body.pr-report #reportCard .no-print{display:none!important}
+}
+.settings-panel.open{display:block}
+.mic-btn.on{box-shadow:0 0 25px var(--accent);transform:scale(1.1)}
+td.num{display:table-cell!important;text-align:center}
+.mic-btn{width:96px!important;height:96px!important;font-size:44px!important;line-height:96px!important}
+body{--on:#000;--line:rgba(212,175,55,.35);--soft:rgba(212,175,55,.12)}
+body.theme-green{--on:#fff;--line:rgba(5,150,105,.25);--soft:rgba(251,191,36,.18);--bg:#ecfdf5;--card:#ffffff;--text:#064e3b;--accent:#059669}
+body.theme-pink{--on:#fff;--line:rgba(219,39,119,.22);--soft:rgba(167,139,250,.14);--bg:#fdf2f8;--card:#ffffff;--text:#701a4b;--accent:#db2777}
+body.theme-blue{--on:#fff;--line:rgba(37,99,235,.2);--soft:rgba(249,115,22,.1);--bg:#eff6ff;--card:#ffffff;--text:#0f172a;--accent:#2563eb}
+body.theme-green .btn-gold,body.theme-pink .btn-gold,body.theme-blue .btn-gold{color:var(--on)}
+.mic-btn{color:var(--on)}
+body:not(.theme-gold) .mic-btn{border-color:var(--card)}
+.sum3 div{border-color:var(--line)!important}
+.heard{background:var(--soft)!important}
+th,td{border-bottom-color:var(--line)!important}
+.btn-sm.on{color:var(--on)}
+#appContent>.no-print:first-child>div>button,#appContent>.no-print:first-child>button{color:var(--text)}
+.glass-card{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+body.theme-pink .glass-card{box-shadow:0 8px 24px rgba(225,29,72,.12)}
+body.theme-pink select option{background:#fff;color:#881337}
+body.theme-pink input,body.theme-pink select{background:#fff7f8}
+.settings-panel{border-color:var(--accent)}
+body.theme-green{background:linear-gradient(180deg,#d1fae5 0%,#ecfdf5 45%,#fefce8 100%);min-height:100vh}
+body.theme-green .glass-card{border:none;border-radius:26px;box-shadow:0 8px 22px rgba(5,150,105,.15),0 0 0 2px #a7f3d0 inset}
+body.theme-green .balance-value{-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#059669,#0d9488);-webkit-background-clip:text;background-clip:text}
+body.theme-green .btn-gold{background:linear-gradient(90deg,#10b981,#059669);color:#fff;border-radius:18px;box-shadow:0 5px 0 #047857}
+body.theme-green .mic-btn{background:linear-gradient(135deg,#34d399,#059669);border:5px solid #fde047;color:#fff;box-shadow:0 8px 20px rgba(5,150,105,.35)}
+body.theme-green .mic-btn.on{box-shadow:0 0 0 10px rgba(253,224,71,.5)}
+body.theme-green .btn-sm{border-radius:16px;background:#fff;border:2px solid #a7f3d0;color:#047857}
+body.theme-green .btn-sm.on{background:#fde047;border-color:#facc15;color:#422006}
+body.theme-green .sum3 div{background:#f0fdf4;border:2px solid #bbf7d0!important;border-radius:16px}
+body.theme-green .sum3 div:nth-child(2){background:#fefce8;border-color:#fde68a!important}
+body.theme-green input,body.theme-green select{background:#f0fdf4;border:2px solid #a7f3d0;border-radius:16px;color:#064e3b}
+body.theme-green select option{background:#fff;color:#064e3b}
+body.theme-green .heard{background:#fefce8!important;border:2px dashed #facc15;color:#422006;border-radius:16px}
+body.theme-green .heard b{color:#047857}
+body.theme-green h2,body.theme-green h3,#appContent>.no-print h2{color:#047857}
+body.theme-green th{color:#047857}
+body.theme-green .inc{color:#16a34a}body.theme-green .exp{color:#e11d48}
+body.theme-green #totalIncome{color:#16a34a}
+body.theme-green .settings-panel{background:#fff;border:2px solid #a7f3d0}
+body.theme-blue{background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 45%,#fff7ed 100%);min-height:100vh}
+body.theme-blue .glass-card{border:none;border-radius:22px;box-shadow:0 8px 24px rgba(37,99,235,.14),0 0 0 2px #bfdbfe inset}
+body.theme-blue .balance-value{-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#1d4ed8,#6366f1);-webkit-background-clip:text;background-clip:text}
+body.theme-blue .btn-gold{background:linear-gradient(90deg,#3b82f6,#1d4ed8);color:#fff;border-radius:16px;box-shadow:0 5px 0 #1e3a8a}
+body.theme-blue .mic-btn{background:linear-gradient(135deg,#60a5fa,#1d4ed8);border:5px solid #fb923c;color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.35)}
+body.theme-blue .mic-btn.on{box-shadow:0 0 0 10px rgba(251,146,60,.4)}
+body.theme-blue .btn-sm{border-radius:14px;background:#fff;border:2px solid #bfdbfe;color:#1d4ed8}
+body.theme-blue .btn-sm.on{background:#f97316;border-color:#ea580c;color:#fff}
+body.theme-blue .sum3 div{background:#eff6ff;border:2px solid #bfdbfe!important;border-radius:14px}
+body.theme-blue .sum3 div:nth-child(2){background:#f0fdf4;border-color:#bbf7d0!important}
+body.theme-blue input,body.theme-blue select{background:#f8fafc;border:2px solid #bfdbfe;border-radius:14px;color:#0f172a}
+body.theme-blue select option{background:#fff;color:#0f172a}
+body.theme-blue .heard{background:#fff7ed!important;border:2px dashed #fb923c;color:#7c2d12;border-radius:14px}
+body.theme-blue .heard b{color:#1d4ed8}
+body.theme-blue h2,body.theme-blue h3{color:#1d4ed8}
+body.theme-blue th{color:#1d4ed8}
+body.theme-blue .settings-panel{background:#fff;border:2px solid #bfdbfe}
+body.theme-pink{background:linear-gradient(160deg,#fbcfe8 0%,#fdf2f8 38%,#e0f2fe 100%);min-height:100vh}
+body.theme-pink .glass-card{border:none;border-radius:28px;box-shadow:0 10px 26px rgba(236,72,153,.18),0 0 0 2px #fbcfe8 inset}
+body.theme-pink .balance-value{-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#db2777,#8b5cf6);-webkit-background-clip:text;background-clip:text}
+body.theme-pink .btn-gold{background:linear-gradient(90deg,#f472b6,#a78bfa);color:#fff;border-radius:20px;box-shadow:0 5px 0 #c026d3}
+body.theme-pink .mic-btn{background:linear-gradient(135deg,#f9a8d4,#c084fc);border:5px solid #a5f3fc;color:#fff;box-shadow:0 8px 22px rgba(192,132,252,.45)}
+body.theme-pink .mic-btn.on{box-shadow:0 0 0 10px rgba(165,243,252,.6)}
+body.theme-pink .btn-sm{border-radius:18px;background:#fff;border:2px solid #fbcfe8;color:#be185d}
+body.theme-pink .btn-sm.on{background:#a78bfa;border-color:#8b5cf6;color:#fff}
+body.theme-pink .sum3 div{background:#fdf2f8;border:2px solid #fbcfe8!important;border-radius:18px}
+body.theme-pink .sum3 div:nth-child(2){background:#ecfeff;border-color:#a5f3fc!important}
+body.theme-pink input,body.theme-pink select{background:#fff;border:2px solid #fbcfe8;border-radius:18px;color:#701a4b}
+body.theme-pink .heard{background:#f5f3ff!important;border:2px dashed #c4b5fd;color:#4c1d95;border-radius:18px}
+body.theme-pink .heard b{color:#be185d}
+body.theme-pink h2,body.theme-pink h3,body.theme-pink th{color:#be185d}
+body.theme-pink .settings-panel{background:#fff;border:2px solid #fbcfe8}
+body.theme-pink #appContent>.no-print h2{color:#be185d}
+</style>
 </head>
 <body id="mainBody" class="theme-gold">
+<div id="toast"></div>
+<div id="helpModal" class="no-print" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);z-index:20000;align-items:center;justify-content:center">
+ <div class="glass-card" style="width:90%;max-width:520px;max-height:85%;overflow-y:auto;text-align:right">
+  <h2 style="color:var(--accent);text-align:center" id="h_title">طريقة الاستخدام</h2>
+  <div id="h_body" style="line-height:1.9;font-size:14px"></div>
+  <button class="btn-gold" onclick="closeHelp()" id="h_ok">فهمت، ابدأ الآن!</button>
+ </div>
+</div>
+<button id="quickVoiceBtn" class="no-print" onclick="startVoice()" style="display:none;position:fixed;bottom:20px;right:20px;width:65px;height:65px;border-radius:50%;background:var(--accent);border:3px solid #000;font-size:30px;cursor:pointer;box-shadow:0 0 15px rgba(212,175,55,.5);z-index:999">🎙️</button>
+<div id="appContent">
+ <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;padding:10px">
+  <div>
+   <button onclick="toggleSettings()" style="background:none;border:none;font-size:28px;cursor:pointer">⚙️</button>
+   <button onclick="showHelp()" style="background:none;border:none;font-size:28px;cursor:pointer;margin-right:10px">❓</button>
+  </div>
+  <h2 id="l_mainTitle" style="margin:0;color:var(--accent);font-weight:900">FoLoSy Gold</h2>
+  <button onclick="printAll()" style="background:none;border:none;font-size:28px;cursor:pointer">🖨️</button>
+ </div>
 
-    <div id="helpModal" class="no-print" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:20000; align-items:center; justify-content:center;">
-        <div class="glass-card" style="width:85%; max-height:80%; overflow-y:auto; border-color:var(--accent); text-align:right;">
-            <h2 style="color:var(--accent); text-align:center;">طريقة الاستخدام 🚀</h2>
-            <ul style="line-height:1.8; font-size:14px; padding-right:20px;">
-                <li>🎙️ <b>المايك الذكي:</b> دوس على المايك وقول "صرفت 50 جنيه" أو "جالي 100 جنيه".</li>
-                <li>📝 <b>تعديل/حذف:</b> تقدر تعدل أي عملية من علامة (📝) أو تمسحها من (✕).</li>
-                <li>⚙️ <b>الإعدادات:</b> غير اللغة أو الثيم من الترس فوق.</li>
-                <li>🖨️ <b>التقارير:</b> زرار الطباعة بيعملك تقرير رسمي أبيض وأسود شيك جداً.</li>
-            </ul>
-            <button class="btn-gold" onclick="closeHelp()">فهمت، ابدأ الآن!</button>
-        </div>
-    </div>
+ <div id="settingsPanel" class="settings-panel no-print">
+  <h3 id="l_settings">الإعدادات</h3>
+  <label id="l_langLabel">اللغة / Language:</label>
+  <select id="langSelect" onchange="changeLanguage()"><option value="ar">العربية (رحيم)</option><option value="en">English (Pro)</option></select>
+  <label style="display:block;margin-top:15px" id="l_themeLabel">المظهر / Theme:</label>
+  <select id="themeSelect" onchange="changeTheme()">
+   <option value="theme-gold">فخامة الدهبي (Black Gold)</option>
+   <option value="theme-green">الطبيعة الخضراء (Nature)</option>
+   <option value="theme-pink">اللون الوردي (Pinky)</option>
+   <option value="theme-blue">الأزرق الهادئ (Blue Ice)</option>
+  </select>
+  <label style="display:block;margin-top:14px"><span id="l_vlang"></span> <select id="vlang" onchange="localStorage.setItem('folosy_vlang',this.value)" style="width:auto;display:inline-block"><option value="ar-EG">مصري ar-EG</option><option value="ar-SA">خليجي/سعودي ar-SA</option><option value="ar-AE">إماراتي ar-AE</option><option value="ar-KW">كويتي ar-KW</option><option value="ar-LY">ليبي ar-LY</option><option value="ar-MA">مغربي ar-MA</option><option value="en-US">English US</option><option value="en-IN">English India</option><option value="en-GB">English UK</option></select></label>
+  <label style="display:block;margin-top:14px"><input type="checkbox" id="autoChk" onchange="setAuto(this.checked)" style="width:auto;margin-inline-end:8px"><span id="l_auto"></span> <input type="number" id="autoSec" min="3" max="15" step="1" value="7" onchange="setAutoSec(this.value)" style="width:60px;display:inline-block;margin:0 4px;padding:4px"> <span id="l_sec"></span></label>
+  <div style="margin-top:16px;font-weight:bold;color:var(--accent)" id="l_dataTitle">بياناتك</div>
+  <div class="rowbtns" style="justify-content:flex-start">
+   <button class="btn-sm" id="b_backup" onclick="backupData()">حفظ نسخة احتياطية</button>
+   <button class="btn-sm" id="b_restore" onclick="document.getElementById('restoreFile').click()">استرجاع نسخة</button>
+   <button class="btn-sm" id="b_xall" onclick="exportAllExcel()">تصدير كل العمليات Excel</button>
+  </div>
+  <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreData(this)">
+  <div style="font-size:12px;opacity:.7;margin-top:6px" id="l_offline">البيانات محفوظة على جهازك فقط وبتشتغل من غير إنترنت.</div>
+  <button class="btn-gold" id="b_reset" onclick="emergencyReset()" style="margin-top:20px;background:var(--danger);color:#fff">مسح كل البيانات (تصفير)</button>
+ </div>
 
-    <button id="quickVoiceBtn" class="no-print" onclick="startVoice()" style="position:fixed; bottom:20px; right:20px; width:65px; height:65px; border-radius:50%; background:var(--accent); border:3px solid #000; font-size:30px; cursor:pointer; box-shadow:0 0 15px rgba(212,175,55,0.5); z-index:999;">🎙️</button>
+ <div class="glass-card">
+  <div id="l_balanceLabel" style="opacity:.8;font-size:14px">الرصيد الصافي المتوفر</div>
+  <div id="liveBalance" class="balance-value">0.00</div>
+  <div style="display:flex;justify-content:space-around;font-size:13px;border-top:1px solid rgba(212,175,55,.2);padding-top:10px">
+   <span style="color:var(--success)"><span id="l_inc">إيداع (+)</span>: <b id="totalIncome" class="num">0</b></span>
+   <span style="color:var(--danger)"><span id="l_exp">صرف (-)</span>: <b id="totalExpenses" class="num">0</b></span>
+  </div>
+ </div>
 
-    <div id="appContent">
-        <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; padding: 10px;">
-            <div>
-                <button onclick="toggleSettings()" style="background:none; border:none; font-size:28px; cursor:pointer;">⚙️</button>
-                <button onclick="showHelp()" style="background:none; border:none; font-size:28px; cursor:pointer; margin-right:10px;">❓</button>
-            </div>
-            <h2 id="l_mainTitle" style="margin:0; color:var(--accent); font-weight:900;">FoLoSy Gold</h2>
-            <button onclick="window.print()" style="background:none; border:none; font-size:28px; cursor:pointer;">🖨️</button>
-        </div>
+ 
+ <div class="no-print">
+  <div class="mic-btn" id="micBtn" onclick="startVoice()">🎙️</div>
+  <div id="heard" class="heard"></div>
+  <input type="file" id="photoIn" accept="image/*" capture="environment" style="display:none" onchange="photoChosen(this)">
+  <div id="photoBar" style="display:none;text-align:center;margin:6px"><button class="btn-gold" id="b_photo" onclick="pickPhoto(lastId)">📷 صورة الإيصال</button> <button class="btn-sm" onclick="$('photoBar').style.display='none'">✕</button></div>
+  <div id="multiBox" style="display:none" class="glass-card"></div>
+  <div id="saveBar" style="display:none;text-align:center"><button class="btn-gold" id="b_now" onclick="finishAuto(true)">حفظ الآن</button> <button class="btn-sm" id="b_cancel" onclick="finishAuto(false)">تعديل</button></div>
+  <div class="rowbtns"><button class="btn-sm" id="b_manual" onclick="togg('manualWrap')">✍️ إضافة يدوي</button><button class="btn-sm" id="b_rep" onclick="togg('reportCard')">📊 التقارير</button></div>
+  <div class="glass-card" id="manualWrap" style="display:none">
+   <input type="text" id="description" placeholder="البيان..">
+   <input type="text" inputmode="decimal" id="amount" placeholder="المبلغ..">
+   <select id="type"><option value="expense" id="l_optExp">صرف (-)</option><option value="income" id="l_optInc">دخل (+)</option></select>
+   <input type="date" id="edate" style="direction:ltr">
+   <button id="l_addBtn" class="btn-gold" onclick="addEntry()">حفظ العملية</button>
+  </div>
+ </div>
 
-        <div id="settingsPanel" class="settings-panel no-print">
-            <h3 id="l_settings">الإعدادات</h3>
-            <label id="l_langLabel">اللغة / Language:</label>
-            <select id="langSelect" onchange="changeLanguage()">
-                <option value="ar">العربية (رحيم)</option>
-                <option value="en">English (Pro)</option>
-            </select>
-            <label style="display:block; margin-top:15px;" id="l_themeLabel">المظهر / Theme:</label>
-            <select id="themeSelect" onchange="changeTheme()">
-                <option value="theme-gold">فخامة الدهبي (Black Gold)</option>
-                <option value="theme-green">الطبيعة الخضراء (Nature)</option>
-                <option value="theme-pink">اللون الوردي (Pinky)</option>
-                <option value="theme-blue">الأزرق الهادئ (Blue Ice)</option>
-            </select>
-            <button class="btn-gold" onclick="emergencyReset()" style="margin-top:20px; background:var(--danger); color:white;">مسح كل البيانات (تصفير)</button>
-        </div>
+ <div class="glass-card no-print" id="reportCard" style="display:none">
+  <h3 style="margin:0 0 6px;color:var(--accent)" id="r_title">التقارير</h3>
+  <div>
+   <button class="btn-sm on" id="r_tabD" onclick="setReportMode('day')">يومي</button>
+   <button class="btn-sm" id="r_tabM" onclick="setReportMode('month')">شهري</button>
+  </div>
+  <input type="date" id="rDate" style="direction:ltr;width:60%" onchange="renderReport()">
+  <input type="month" id="rMonth" style="direction:ltr;width:60%;display:none" onchange="renderReport()">
+  <div id="reportBody"></div>
+  <div class="rowbtns">
+   <button class="btn-sm" id="r_print" onclick="printReport()">🖨️ طباعة</button>
+   <button class="btn-sm" id="r_pdf" onclick="exportReportPDF()">📄 PDF</button>
+   <button class="btn-sm" id="r_xls" onclick="exportReportExcel()">📊 Excel</button>
+  </div>
+ </div>
 
-        <div class="glass-card">
-            <div id="l_balanceLabel" style="opacity: 0.8; font-size:14px;">الرصيد الصافي المتوفر</div>
-            <div id="liveBalance" class="balance-value">0.00</div>
-            <div style="display:flex; justify-content:space-around; font-size:13px; border-top:1px solid rgba(212,175,55,0.2); padding-top:10px;">
-                <span style="color:var(--success)">إيداع (+): <b id="totalIncome">0</b></span>
-                <span style="color:var(--danger)">صرف (-): <b id="totalExpenses">0</b></span>
-            </div>
-        </div>
+ <div id="photoView" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:30000;align-items:center;justify-content:center"><img id="photoImg" style="max-width:96%;max-height:96%"></div>
+ <div id="listWrap">
+  <h3 style="color:var(--accent);margin:6px 0" id="l_listTitle">كل العمليات</h3>
+  <table>
+   <thead><tr><th id="th_d">التاريخ</th><th id="th_n">البيان</th><th id="th_a">المبلغ</th><th class="no-print" id="th_c">تحكم</th></tr></thead>
+   <tbody id="tableBody"></tbody>
+  </table>
+  <button class="btn-sm no-print" id="moreBtn" style="display:none" onclick="showAll=true;updateUI()">عرض كل العمليات</button>
+ </div>
+</div>
+<script>
+/* ===== Smart parser: Arabic / Egyptian / English sentence -> {type, amount, note, date} ===== */
+const Parser=(function(){
+ const AR_DIG='٠١٢٣٤٥٦٧٨٩',FA_DIG='۰۱۲۳۴۵۶۷۸۹';
+ function normDigits(s){return s.replace(/[٠-٩]/g,c=>AR_DIG.indexOf(c)).replace(/[۰-۹]/g,c=>FA_DIG.indexOf(c)).replace(/٫/g,'.').replace(/٬/g,',')}
+ function normAr(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/گ/g,'ك').replace(/پ/g,'ب').replace(/چ/g,'ج')}
+ const U={};
+ function add(map,v){map.split(' ').forEach(w=>{U[w]=v})}
+ const units={1:'واحد واحده',2:'اتنين اثنين اثنان تنين اتنان',3:'تلاته ثلاثه تلات ثلاث',4:'اربعه اربع',5:'خمسه خمس',6:'سته ست',7:'سبعه سبع',8:'تمانيه ثمانيه تمان ثمان تمنيه',9:'تسعه تسع',10:'عشره عشر',11:'حداشر احدعشر',12:'اتناشر اثناعشر اطناشر',13:'تلتاشر تلاتاشر ثلاثهعشر',14:'اربعتاشر ربعتاشر',15:'خمستاشر',16:'ستاشر',17:'سبعتاشر',18:'تمنتاشر تمانتاشر',19:'تسعتاشر'};
+ add('جوج',2);add('one',1);add('two',2);add('three',3);add('four',4);add('five',5);add('six',6);add('seven',7);add('eight',8);add('nine',9);add('ten',10);add('eleven',11);add('twelve',12);add('thirteen',13);add('fourteen',14);add('fifteen',15);add('sixteen',16);add('seventeen',17);add('eighteen',18);add('nineteen',19);add('twenty',20);add('thirty',30);add('forty',40);add('fifty',50);add('sixty',60);add('seventy',70);add('eighty',80);add('ninety',90);
+ const H1={};add('ربعه',4);add('تسعود',9);
+ for(const k in units)add(units[k],+k);
+ const tens={20:'عشرين عشرون',30:'ثلاثين تلاتين',40:'اربعين اربعون',50:'خمسين خمسون',60:'ستين ستون',70:'سبعين سبعون',80:'تمانين ثمانين ثمانون',90:'تسعين تسعون'};
+ for(const k in tens)add(tens[k],+k);
+ const hund={100:'ميه مايه مائه ميت مئه مايه مئة',200:'ميتين مئتين مايتين مائتين',300:'تلتميه تلاتميه ثلاثمائه ثلاثميه تلتمايه تلاتمايه تلتميت',400:'ربعميه اربعميه اربعمائه ربعمايه ربعميت',500:'خمسميه خمسمائه خمسمايه خمسميت',600:'ستميه ستمائه ستمايه ستميت',700:'سبعميه سبعمائه سبعمايه سبعميت',800:'تمنميه تمانميه ثمانمائه تمنمايه تمنميت',900:'تسعميه تسعمائه تسعمايه تسعميت'};
+ const H={hundred:100};for(const k in hund)hund[k].split(' ').forEach(w=>{H[w]=+k});
+ const MULT={'k':1000,'thousand':1000,'lakh':1e5,'lakhs':1e5,'lac':1e5,'lacs':1e5,'لاخ':1e5,'crore':1e7,'million':1e6,'الف':1000,'الاف':1000,'تلاف':1000,'الوف':1000,'مليون':1e6,'ملايين':1e6,'مليار':1e9};
+ const MULT2={'الفين':2000,'الفان':2000,'مليونين':2e6};
+ const HALF={'نص':.5,'نصف':.5,'ربع':.25};
+ const CUR=new Set('جنيه جنيها جنيهات جنية جني ج جم egp le l.e pound pounds rupee rupees rs inr bucks buck dollars dollar usd aed sar kd bd omr جنيهاً ريال ريالات دولار دولارات دينار درهم يورو'.split(' ').map(normAr));
+ const INC_STRONG=['جالي','جاني','جاتلي','جيلي','جه لي','جات لي','اتحولي','اتحولت لي','حولولي','حولوالي','حولوا لي','استلمت','قبضت','قبض','كسبت','ربحت','ايداع','ايرادي','ايراد','دخلي','دخلت','هديه','اتسلفت','استلفت','اقترضت','مرتبي','راتبي','مرتب','راتب','عيديه','مكافاه','ارباح','حصلت','دفعلي','دفعولي','دفعلنا','دفعوا لي','دفع لي','سددلي','سدد لي','سددوا لي','ادالي','اداني','ادوني','اديوني','رجعلي','رجعولي','رد لي','ردلي','got','received','earned','income','gift','salary','deposit','deposited','collected'];
+ const INC_WEAK=['اخدت','أخدت','حواله من','دخل','تحصيل','من بنك','استلام'].map(normAr);
+ const EXP_STRONG=['صرفت','دفعت','اشتريت','خرجت','خسرت','جبت','سددت','سلفت','اسلفت','حولت','حولتلو','حولتله','حولتلها','مصروف','فاتوره','فاتورة','اجرت','سحبت','وديت','spent','paid','bought','lost','expense','withdrew','sent'].map(normAr);
+ const EXP_WEAK=['روحت','رحت','ركبت','فطار','غدا','عشا','قسط','ايجار','اجره','صرف','شراء','حواله ل','حواله الي','حواله لـ','بنزين','كهربا','نور','ميه','غاز','مدرسه','دروس','علاج','دوا'].map(normAr);
+ INC_STRONG.push('عطاوني','عطوني','عطاني','اعطوني','اعطاني','جاتني','جاني','جتني','وصلني','وصلتني','حصلت','تقاضيت','خلصوني','خلصني','received','earned','credited','salary','bonus','receivedx','refund','refunded','income','deposited','sold','commission');
+ INC_WEAK.push(...['خذيت','got','gave_me'].map(normAr));
+ EXP_STRONG.push(...['شريت','شري','كلفني','كلفت','خلصت','عطيت','اعطيت','وزعت','ودعت','دفع','pay','buy','spend','gave','rent','bill','bills','groceries'].map(normAr));
+ EXP_WEAK.push(...['قهوه','طاكسي','تاكسي','اكل','lunch','dinner','petrol','gas','taxi','tea','coffee','travel','electricity','fuel'].map(normAr));
+ const INC_STRONG_N=INC_STRONG.map(normAr);
+ const VERBS=new Set(['رحت','روحت','ركبت','طلعت','عملت','حطيت','دفعتلو','كلت','فطرت','اتغديت'].map(normAr)).add('x');
+const VERBS0=new Set([...INC_STRONG_N.filter(w=>!w.includes(' ')),...EXP_STRONG.filter(w=>!w.includes(' ')),'اخدت','جيت','قولت','سجل','اكتب','سجلي','ضيف','ضيفلي','عايز','عاوز'].map(normAr));
+VERBS0.forEach(x=>VERBS.add(x));
+ const DAYWORDS={'امبارح':-1,'اول امبارح':-2,'انهارده':0,'النهارده':0,'النهاردة':0,'انهارد':0,'yesterday':-1,'today':0};
 
-        <div id="quoteArea" class="positive-note no-print">جاري تحميل النصيحة...</div>
+ function tokenize(s){
+  s=normDigits(s).replace(/\b(one|a) (minute|second|sec|moment|more|bit)\b/gi,' ');
+  s=s.replace(/(\d),(\d{1,2})(?!\d)/g,'$1.$2').replace(/(\d),(?=\d{3}(\D|$))/g,'$1').replace(/(?<![\d.])([1-9]\d{0,2})((?:\.\d{3})+)(?![\d])/g,(m,a,b)=>a+b.replace(/\./g,''));
+  s=s.replace(/(\d)([^\d\s.,])/g,'$1 $2').replace(/([^\d\s.,])(\d)/g,'$1 $2');
+  return s.replace(/[،,;]/g,' ، ').split(/[\s!؟?]+/).filter(Boolean);
+ }
+ // classify a normalized token as a number piece
+ function numInfo(tok){
+  const n=normAr(tok).toLowerCase();
+  if(/^\d+(\.\d+)?$/.test(n))return {k:'dig',v:parseFloat(n)};
+  const t=n;
+  const look=x=>{
+   if(MULT2[x]!==undefined)return {k:'m2',v:MULT2[x]};
+   if(MULT[x]!==undefined)return {k:'mul',v:MULT[x]};
+   if(H[x]!==undefined)return {k:'hun',v:H[x]};
+   if(U[x]!==undefined)return {k:(U[x]>=20?'ten':'unit'),v:U[x]};
+   if(HALF[x]!==undefined)return {k:'half',v:HALF[x]};
+   return null;
+  };
+  let r=look(t);if(r)return r;
+  if(t[0]==='و'&&t.length>1){r=look(t.slice(1));if(r){r.conj=true;return r}}
+  if(t[0]==='ب'&&t.length>2){r=look(t.slice(1));if(r&&r.k!=='half')return r}
+  return null;
+ }
+ function runValue(items){
+  let total=0,cur=0,lastMult=0,any=false;
+  for(let i=0;i<items.length;i++){
+   const it=items[i];
+   if(it.k==='dig'){ // digits then optional multiplier
+    const nx=items[i+1];
+    if(nx&&nx.k==='mul'){total+=it.v*nx.v;lastMult=nx.v;i++;any=true;continue}
+    cur+=it.v;any=true;
+   }else if(it.k==='unit'||it.k==='ten'){cur+=it.v;any=true}
+   else if(it.k==='hun'){ if(cur>0&&cur<10&&it.v===100)cur*=100;else cur+=it.v;any=true}
+   else if(it.k==='mul'){ total+=(cur||1)*it.v;cur=0;lastMult=it.v;any=true}
+   else if(it.k==='m2'){ total+=it.v;lastMult=it.v/2;any=true}
+   else if(it.k==='half'){
+    const nx=items[i+1];
+    if(nx&&nx.k==='mul'&&cur>0){cur+=it.v;any=true}
+    else if(nx&&nx.k==='mul'){total+=it.v*nx.v;i++;lastMult=nx.v;any=true}
+    else if(lastMult&&cur===0&&it.v===.5){total+=lastMult/2;lastMult=0;any=true}
+    else if(lastMult&&cur===0&&it.v===.25){total+=lastMult/4;lastMult=0;any=true}
+    else {cur+=it.v;any=true}
+   }
+  }
+  return any?total+cur:0;
+ }
+ function allRuns(toks){
+  const runs=[];let i=0;
+  while(i<toks.length){
+   const inf=numInfo(toks[i]);
+   if(inf&&!(inf.k==='half'&&!(numInfo(toks[i+1]||'')&&['mul'].includes((numInfo(toks[i+1]||'')||{}).k)))){
+    let j=i,items=[];
+    while(j<toks.length){
+     const x=numInfo(toks[j]);
+     if(x){items.push(x);j++;continue}
+     if(normAr(toks[j])==='و'&&j+1<toks.length&&numInfo(toks[j+1])&&!(items.length&&items[items.length-1].k==='dig'&&numInfo(toks[j+1]).k==='dig')){j++;continue}
+     break;
+    }
+    // drop trailing half-only run that is just a noun like "ربع"
+    const v=runValue(items);
+    if(v>0)runs.push({start:i,end:j,v,items});
+    i=j;
+   }else i++;
+  }
+  return runs;
+ }
+ const isCurTok=t=>t!==undefined&&CUR.has(normAr(t).toLowerCase());
+ const BA=new Set(['ب','بـ','بمبلغ','بسعر','بحوالي','بقيمه','بقيمة'].map(normAr));
+ const isBa=t=>t!==undefined&&BA.has(normAr(t));
+ function qualified(toks,r){return isCurTok(toks[r.end])||isCurTok(toks[r.start-1])||isBa(toks[r.start-1])}
+ function findAmount(toks){
+  const runs=allRuns(toks);
+  if(!runs.length)return null;
+  let pick=runs.find(r=>isCurTok(toks[r.end])||isCurTok(toks[r.start-1]));
+  if(!pick)pick=runs.find(r=>isBa(toks[r.start-1]));
+  if(!pick)pick=runs.slice().sort((a,b)=>b.v-a.v)[0];
+  pick.runs=runs.length;
+  return pick;
+ }
+ const CONN=new Set(['،','و','وبعدين','بعدين','بعدها','ثم','كمان','وكمان','وبعدها','تاني','وتاني','and','then','also','plus','and_then'].map(normAr));
+ function isConn(t){const n=normAr(t);if(CONN.has(n))return true;return n.length>2&&n[0]==='و'&&!numInfo(t)}
+ // split a sentence into several (description, amount) items; null if it is a single item
+ function splitItems(toks){
+  const runs=allRuns(toks);
+  if(runs.length<2)return null;
+  const hasConn=(a,b)=>{for(let t=a;t<b;t++)if(isConn(toks[t]))return true;return false};
+  const Q=[];
+  runs.forEach((r,k)=>{
+   const nx=runs[k+1],pv=runs[k-1];
+   if(qualified(toks,r)){Q.push(r);return}
+   if(nx&&qualified(toks,nx)&&!hasConn(r.end,nx.start))return; // embedded quantity like "3 كراتين ب 500"
+   if(pv?hasConn(pv.end,r.start):(nx&&hasConn(r.end,nx.start)))Q.push(r);
+  });
+  if(Q.length<2)return null;
+  const segs=[];let start=0;
+  for(let k=0;k<Q.length;k++){
+   let end=toks.length;
+   if(k<Q.length-1){
+    const a=Q[k].end,b=Q[k+1].start;let sp=-1;
+    for(let t=a;t<b;t++){if(isConn(toks[t])){sp=t;break}}
+    end=sp>=0?sp:a;
+    if(sp<0&&isCurTok(toks[a]))end=a+1;
+    if(sp<0&&isCurTok(toks[a])&&false)end=a;
+   }
+   segs.push(toks.slice(start,end));start=end;
+  }
+  return segs;
+ }
+ function scoreType(raw){
+  const n=' '+normAr(normDigits(raw)).toLowerCase()+' ';
+  let inc=0,exp=0;
+  const nn=n.replace(/ (got paid|gave me|paid me|was paid|were paid|got credited) /g,' receivedx ').replace(/ (i got|got) (salary|paid) /g,' receivedx ');
+  const has=w=>{const p=' '+w+' ';return nn.includes(p)||nn.includes(' '+w)&&w.length>3&&new RegExp('(^| )'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^ ]{0,2}( |$)').test(nn)};
+  INC_STRONG_N.forEach(w=>{if(has(w))inc+=3});
+  INC_WEAK.forEach(w=>{if(has(w))inc+=1});
+  EXP_STRONG.forEach(w=>{if(has(w))exp+=3});
+  EXP_WEAK.forEach(w=>{if(has(w))exp+=1});
+  // "دفعلي" style already counted as income; avoid also counting "دفع" as expense (only exact forms listed)
+  return {inc,exp};
+ }
+ function parse(raw,today){
+  raw=(raw||'').toString().trim();
+  if(!raw)return {ok:false};
+  const toks=tokenize(raw);
+  let amtHalfPrev=null;let amt=findAmount(toks);
+  if(amt){const e=amt.end;if(isCurAt(toks,e)){const h=normAr(toks[e+1]||'');if(h==='ونص'||h==='ونصف'){amt.v+=.5}else if(h==='وربع'){amt.v+=.25;}if(h==='ونص'||h==='ونصف'||h==='وربع')amt.extra=e+1}}
+  else{const ci=toks.findIndex(t=>CUR.has(normAr(t).toLowerCase())&&normAr(t)!=='ج'&&normAr(t)!=='l');if(ci>=0){let v=1,x=null,pv=normAr(toks[ci-1]||'');if(pv==='ربع'){v=.25;amtHalfPrev=ci-1}else if(pv==='نص'||pv==='نصف'){v=.5;amtHalfPrev=ci-1}const h=normAr(toks[ci+1]||'');if(v===1&&(h==='ونص'||h==='ونصف')){v=1.5;x=ci+1}else if(v===1&&h==='وربع'){v=1.25;x=ci+1}amt={start:ci,end:ci,v,runs:1,extra:x,curOnly:ci,prev:amtHalfPrev}}}
+  const sc=scoreType(raw);
+  let type,sure=true;
+  if(sc.inc>sc.exp)type='income';else if(sc.exp>sc.inc)type='expense';else{type='expense';sure=sc.inc+sc.exp>0}
+  if(sc.inc===0&&sc.exp===0)sure=false;
+  // date words
+  let dayOff=0,dayWord=false;const nrm=' '+normAr(raw)+' ';
+  for(const w in DAYWORDS){if(nrm.includes(' '+normAr(w)+' ')){ if(Math.abs(DAYWORDS[w])>=Math.abs(dayOff)){dayOff=DAYWORDS[w]} dayWord=true}}
+  // note: drop amount tokens, currency, type verbs, day words
+  const drop=new Set();
+  if(amt){for(let k=amt.start;k<amt.end;k++)drop.add(k);
+   for(let k=amt.start;k<amt.end;k++){ }
+   // standalone "و" inside run
+   if(isCurAt(toks,amt.end))drop.add(amt.end);if(amt.extra!=null)drop.add(amt.extra);if(amt.curOnly!==undefined)drop.add(amt.curOnly);if(amt.prev!=null)drop.add(amt.prev);
+   if(isCurAt(toks,amt.start-1))drop.add(amt.start-1);
+   if(isBa(toks[amt.start-1]))drop.add(amt.start-1);
+  }
+  const keep=[];
+  for(let i=0;i<toks.length;i++){
+   if(drop.has(i))continue;
+   const nt=normAr(toks[i]).toLowerCase();
+   if(VERBS.has(nt)&&keep.length===0)continue; // leading verbs only
+   if(DAYWORDS[nt]!==undefined||nt==='اول'||nt==='،')continue;
+   keep.push(toks[i]);
+  }
+  let note=keep.join(' ').replace(/^(و|ب|في|ف)\s+/,'').replace(/\s+(بـ|ب|ب ـ|بـ)$/,'').trim();
+  const multiple=amt&&amt.runs>1&&sc.inc>0&&sc.exp>0;
+  let date=null;
+  if(dayWord&&today){const d=new Date(today+'T12:00:00');d.setDate(d.getDate()+dayOff);date=d.toISOString().slice(0,10)}
+  return {ok:!!amt,amount:amt?round2(amt.v):null,type,sure,note,date,multiple,raw};
+ }
+ function isCurAt(toks,i){return i>=0&&i<toks.length&&CUR.has(normAr(toks[i]).toLowerCase())}
+ function round2(x){return Math.abs(x)<1e9?Math.round(x*1e6)/1e6:Math.round(x*100)/100}
+ // Parse a typed amount field: Arabic digits, commas, words
+ function parseAmountText(s){
+  s=(s||'').toString().trim();if(!s)return NaN;
+  const t=normDigits(s).replace(/\s+/g,'');
+  if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))return parseFloat(t.replace(/,/g,''));
+  if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t))return parseFloat(t.replace(/\./g,''));
+  if(/^\d+([.,]\d+)?$/.test(t))return parseFloat(t.replace(',','.'));
+  const r=parse(s);return r.ok?r.amount:NaN;
+ }
+ const CHAT=new Set('ماشي يا حبيبي حبيبتي سلام اتفضل اتفضلي تمام ازيك اهلا مرحبا شكرا تسلم يلا طيب خلاص حاضر اوكي اوك باي معلش صباح مساء الخير النور وسلام ياباشا باشا يابني يا_باشا'.split(' ').map(normAr));
+ const STRONG=new Set(['،','وبعدين','بعدين','وبعدها','بعدها','ثم'].map(normAr));
+ const hasDigit=t=>/[0-9٠-٩]/.test(t)||!!numInfo(t);
+ function money(ts){const s=scoreType(ts.join(' '));return s.inc+s.exp>0||ts.some(hasDigit)}
+ // drop chit-chat: filler words, and clauses before the first / after the last amount that have no money content
+ function cleanChat(toks,lead,trail){
+  let t=toks.filter(x=>!CHAT.has(normAr(x)));
+  const runs=allRuns(t);if(!runs.length)return t;
+  if(lead){const f=runs[0].start;let c=-1;for(let i=0;i<f;i++)if(STRONG.has(normAr(t[i])))c=i;
+   if(c>=0&&!money(t.slice(0,c+1))){t=t.slice(c+1)}else if(c<0){/* keep */}}
+  if(trail){const rs=allRuns(t);if(rs.length){const e=rs[rs.length-1].end;let c=-1;for(let i=e;i<t.length;i++)if(STRONG.has(normAr(t[i]))){c=i;break}
+   if(c>=0&&!money(t.slice(c)))t=t.slice(0,c)}}
+  return t;
+ }
+ function parseMulti(raw,today){
+  raw=(raw||'').toString().trim();
+  const toks=cleanChat(tokenize(raw),true,true);
+  const segs=splitItems(toks);
+  if(!segs)return {multi:false,single:parse(toks.join(' '),today),raw};
+  const items=[];
+  segs.forEach((s,k)=>{
+   s=s.slice();
+   if(k>0){s=cleanChat(s,true,false);while(s.length&&CONN.has(normAr(s[0])))s.shift();if(s.length){const n=normAr(s[0]);if(n.length>2&&n[0]==='و'&&!numInfo(s[0]))s[0]=s[0].slice(1)}}
+   const r=parse(s.join(' '),today);r.seg=s.join(' ');items.push(r)});
+  const sc=scoreType(raw);const dom=sc.inc>sc.exp?'income':sc.exp>sc.inc?'expense':null;
+  let prev=null;
+  const onlyInc=sc.inc>0&&sc.exp===0;
+  items.forEach(it=>{if(!it.sure){it.type=onlyInc?'income':'expense';it.sure=true;it.defaulted=true}});
+  const date=(items.find(i=>i.date)||{}).date||null;items.forEach(i=>{if(!i.date)i.date=date});
+  return {multi:true,items,raw,ok:items.every(i=>i.ok)};
+ }
+ return {parse,parseMulti,parseAmountText,normDigits,normAr};
+})();
+/* ===== App ===== */
+const K_DB='rahim_open_db',K_LANG='rahim_final_lang',K_THEME='rahim_final_theme',K_HELP='rahim_saw_help_open',K_PREV='folosy_prev_backup';
+const $=id=>document.getElementById(id);
+const quotes=["✨ نصيحة اليوم: وفر 10% من مصروفك وهتشوف الفرق!","🚀 يا بطل، المحاسب الشاطر هو اللي عينه على الصافي دايماً.","💰 تذكر: القرش الأبيض ينفع في اليوم الأسود!","🏆 استمر.. تنظيمك لفلوسك هو أول خطوة للنجاح.","🌟 فكر مرتين قبل ما تشتري حاجة مش محتاجها دلوقتي."];
+const I={ar:{mainTitle:'FoLoSy Gold',settings:'الإعدادات ⚙️',langLabel:'اللغة:',themeLabel:'المظهر:',balanceLabel:'الرصيد الصافي المتوفر',optExp:'صرف (-)',optInc:'دخل (+)',addBtn:'حفظ العملية',descPh:'عملت إيه بالفلوس؟',amtPh:'المبلغ كام؟',inc:'دخل (+)',exp:'صرف (-)',
+ th_d:'التاريخ',th_n:'البيان',th_a:'المبلغ',th_c:'تحكم',listTitle:'كل العمليات',more:'عرض كل العمليات',dataTitle:'بياناتك',backup:'حفظ نسخة احتياطية',restore:'استرجاع نسخة',xall:'تصدير كل العمليات Excel',reset:'مسح كل البيانات (تصفير)',offline:'البيانات محفوظة على جهازك فقط وبتشتغل من غير إنترنت.',
+ rTitle:'التقارير',tabD:'يومي',tabM:'شهري',print:'🖨️ طباعة',pdf:'📄 PDF',xls:'📊 Excel',helpTitle:'طريقة الاستخدام 🚀',helpOk:'فهمت، ابدأ الآن!',manual:'✍️ إضافة يدوي',rep:'📊 التقارير',edit:'تعديل',
+ help:['🎙️ <b>المايك الذكي:</b> دوس على المايك وقول جملة كاملة زي "جالي 5000 جنيه حوالة من بنك كذا" أو "صرفت 20000 دفعت قسط العربية". البرنامج بيفهم النوع والمبلغ والبيان ويكتبهم لك، وإنت تدوس "حفظ".','🧾 <b>أكتر من عملية في جملة واحدة:</b> قول مثلاً "جالي 10000 جنيه، روحت ب اندرايف ب 150، جبت فطار ب 25، وحولت لماما 150" وهتظهر 4 عمليات منفصلة (مفيش حد أقصى لعددهم). <b>راجع القايمة كلها (البيان والمبلغ ودخل/صرف) قبل ما تضغط "حفظ الكل"</b>، وتقدر تعدل أي سطر أو تمسحه.',
+ '⏱️ <b>المايك بيفضل يسمع:</b> مش هيقفل لو سكتّ ثواني بين الجمل، وبيحدّث النتيجة وانت بتتكلم. دوس المايك تاني لما تخلص. <b>الحفظ التلقائي</b> (اختياري، من الإعدادات ⚙️) بينتظر 7 ثواني افتراضياً وتقدر تغيّرها من 3 لـ15، ولو قفلته لازم تضغط "حفظ".',
+ '📝 <b>تعديل/حذف:</b> تقدر تعدل أي عملية من علامة (📝) أو تمسحها من (✕).','🖨️ <b>التقارير:</b> تقرير يومي وشهري، وتطبع أو تحفظ PDF أو Excel.','💾 <b>نسخة احتياطية:</b> من الإعدادات احفظ ملف نسخة واسترجعه وقت ما تحب. بياناتك على جهازك بس.','⚙️ <b>الإعدادات:</b> غير اللغة أو الثيم من الترس فوق.']},
+ en:{mainTitle:'FoLoSy Pro',settings:'Settings ⚙️',langLabel:'Language:',themeLabel:'Theme:',balanceLabel:'Net Balance',optExp:'Expense (-)',optInc:'Income (+)',addBtn:'Save Transaction',descPh:'Description',amtPh:'Amount',inc:'Income (+)',exp:'Expense (-)',
+ th_d:'Date',th_n:'Description',th_a:'Amount',th_c:'Actions',listTitle:'All transactions',more:'Show all',dataTitle:'Your data',backup:'Save backup',restore:'Restore backup',xall:'Export all to Excel',reset:'Erase all data',offline:'Data stays on this device and works offline.',
+ rTitle:'Reports',tabD:'Daily',tabM:'Monthly',print:'🖨️ Print',pdf:'📄 PDF',xls:'📊 Excel',helpTitle:'How to use 🚀',helpOk:'Got it!',manual:'✍️ Manual',rep:'📊 Reports',edit:'Edit',
+ help:['🎙️ <b>Smart mic:</b> tap the mic and say a full sentence like "received 5000 transfer from bank".','🧾 <b>Several items in one sentence:</b> e.g. "received 10000, took inDrive for 150, breakfast for 25" becomes separate entries (no limit). <b>Check the whole list before tapping Save all</b>; you can edit or remove any row.',
+ '📝 <b>Edit/Delete:</b> 📝 to edit, ✕ to delete.','🖨️ <b>Reports:</b> daily and monthly, print, PDF or Excel.','💾 <b>Backup:</b> save and restore a file from Settings.','⚙️ <b>Settings:</b> change language or theme.']}};
+let lang=localStorage.getItem(K_LANG)||'ar',tx=[],editId=null,showAll=false,rMode='day',lastReport=null;
+const L=()=>I[lang];
+/* ---- dates ---- */
+function pad(n){return String(n).padStart(2,'0')}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function grp(n,minDec){n=Number(n)||0;const neg=n<0;n=Math.abs(n);let s=Math.abs(n)<1e21?n.toFixed(6):String(n);let [a,b]=s.split('.');b=(b||'').replace(/0+$/,'');while(b.length<minDec)b+='0';a=a.replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+a+(b?'.'+b:'')}
+function fmt(n){return grp(n,0)}
+function fmt2(n){return grp(n,2)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function migrateDate(s){
+ if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+ const arabic=/[٠-٩]/.test(s);const t=Parser.normDigits(String(s));
+ const m=t.match(/(\d{1,4})\D+(\d{1,4})\D+(\d{1,4})/);
+ if(!m)return todayStr();
+ let a=+m[1],b=+m[2],c=+m[3],d,mo,y;
+ if(a>31){y=a;mo=b;d=c}else{y=c;if(arabic||a>12){d=a;mo=b}else{mo=a;d=b}}
+ if(y<100)y+=2000;
+ if(mo>12){const x=d;d=mo;mo=x}
+ return y+'-'+pad(mo)+'-'+pad(d);
+}
+function load(){
+ let raw=[];try{raw=JSON.parse(localStorage.getItem(K_DB)||'[]')}catch(e){raw=[]}
+ let changed=false,seq=Date.now();
+ tx=raw.map((r,i)=>{
+  const amt=typeof r.amount==='number'?r.amount:Parser.parseAmountText(r.amount);
+  if(typeof r.amount!=='number'||!r.id||!/^\d{4}-/.test(r.date||''))changed=true;
+  return {id:r.id||('t'+(seq+i)),desc:r.desc||'',amount:isNaN(amt)?0:amt,type:r.type==='income'?'income':'expense',date:migrateDate(r.date||''),time:r.time||'',ord:r.ord||i,said:r.said};
+ });
+ if(changed){localStorage.setItem(K_PREV,JSON.stringify(raw));save()}
+}
+function save(){localStorage.setItem(K_DB,JSON.stringify(tx))}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+/* ---- photos (IndexedDB) ---- */
+let _db=null,photoIds={};
+function idb(){return _db||(_db=new Promise((res,rej)=>{const r=indexedDB.open('folosy_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function pdo(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const t=db.transaction('p',mode),s=t.objectStore('p'),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}))}
+const pPut=(id,d)=>pdo('readwrite',s=>s.put(d,id)),pGet=id=>pdo('readonly',s=>s.get(id)),pDel=id=>pdo('readwrite',s=>s.delete(id)),pKeys=()=>pdo('readonly',s=>s.getAllKeys()),pClear=()=>pdo('readwrite',s=>s.clear());
+function refreshPhotoIds(){return pKeys().then(k=>{photoIds={};(k||[]).forEach(x=>photoIds[x]=1);updateUI()}).catch(()=>{})}
+let photoTarget=null,lastId=null;
+function pickPhoto(id){photoTarget=id;$('photoIn').value='';$('photoIn').click()}
+function photoChosen(inp){const f=inp.files[0];if(!f||!photoTarget)return;const id=photoTarget;const img=new Image(),u=URL.createObjectURL(f);
+ img.onload=()=>{const m=1400,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  pPut(id,c.toDataURL('image/jpeg',0.65)).then(()=>{photoIds[id]=1;$('photoBar').style.display='none';updateUI();toast(lang==='ar'?'تم حفظ الصورة 📎':'Photo saved 📎')}).catch(()=>toast(lang==='ar'?'تعذر حفظ الصورة (المساحة؟)':'Could not store photo'))};
+ img.onerror=()=>toast(lang==='ar'?'الصورة مش مقروءة':'Unreadable image');img.src=u}
+function viewPhoto(id){pGet(id).then(d=>{if(d){$('photoImg').src=d;$('photoView').style.display='flex'}})}
+/* ---- UI ---- */
+function applyLang(){
+ const t=L();document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.documentElement.lang=lang;
+ const map={l_mainTitle:'mainTitle',l_settings:'settings',l_langLabel:'langLabel',l_themeLabel:'themeLabel',l_balanceLabel:'balanceLabel',l_optExp:'optExp',l_optInc:'optInc',l_addBtn:'addBtn',l_inc:'inc',l_exp:'exp',th_d:'th_d',th_n:'th_n',th_a:'th_a',th_c:'th_c',l_listTitle:'listTitle',moreBtn:'more',l_dataTitle:'dataTitle',b_backup:'backup',b_restore:'restore',b_xall:'xall',b_reset:'reset',l_offline:'offline',r_title:'rTitle',r_tabD:'tabD',r_tabM:'tabM',r_print:'print',r_pdf:'pdf',r_xls:'xls',h_title:'helpTitle',h_ok:'helpOk',b_manual:'manual',b_rep:'rep',b_cancel:'edit'};
+ for(const k in map)$(k).textContent=t[map[k]];
+ $('description').placeholder=t.descPh;$('amount').placeholder=t.amtPh;
+ $('h_body').innerHTML='<ul style="padding-inline-start:20px;margin:0">'+t.help.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ $('langSelect').value=lang;$('l_auto').textContent=lang==='ar'?'حفظ تلقائي بعد الكلام (مدة الانتظار:':'Auto-save after speaking (wait:';$('autoSec').value=autoSec();$('vlang').value=vLang();$('l_vlang').textContent=lang==='ar'?'لغة/لهجة الصوت:':'Voice language:';$('l_sec').textContent=lang==='ar'?'ثانية، من 3 إلى 15)':'s, 3 to 15)';$('autoChk').checked=autoOn();
+}
+function changeLanguage(){lang=$('langSelect').value;localStorage.setItem(K_LANG,lang);applyLang();updateUI();renderReport()}
+function changeTheme(){const th=$('themeSelect').value;document.body.className='theme-'+th.replace('theme-','');localStorage.setItem(K_THEME,th)}
+function toggleSettings(){$('settingsPanel').classList.toggle('open')}
+function showHelp(){$('helpModal').style.display='flex'}
+function closeHelp(){setTimeout(()=>startVoice(true),200);$('helpModal').style.display='none';localStorage.setItem(K_HELP,'true')}
+function sorted(){return tx.slice().sort((a,b)=>(a.date<b.date?1:a.date>b.date?-1:(b.ord-a.ord)))}
+const rr=v=>Math.abs(v)<1e9?Math.round(v*1e6)/1e6:Math.round(v*100)/100;
+function totals(list){let i=0,e=0;list.forEach(x=>{if(x.type==='income')i+=x.amount;else e+=x.amount});i=rr(i);e=rr(e);return {i,e,n:rr(i-e)}}
+function updateUI(){
+ const T=totals(tx);$('liveBalance').textContent=fmt2(T.n)+' '+(lang==='ar'?'ج.م':'EGP');$('totalIncome').textContent=fmt(T.i);$('totalExpenses').textContent=fmt(T.e);
+ const s=sorted(),vis=showAll?s:s.slice(0,10);
+ $('tableBody').innerHTML=vis.map(x=>'<tr><td class="num" style="font-size:12px">'+x.date+'</td><td>'+esc(x.desc)+'</td><td class="num '+(x.type==='income'?'inc':'exp')+'">'+(x.type==='income'?'+':'-')+fmt(x.amount)+'</td><td class="no-print">'+(photoIds[x.id]?'<span style="cursor:pointer;font-size:15px" onclick="viewPhoto(\''+x.id+'\')">📎</span> ':'<span style="cursor:pointer;font-size:15px;opacity:.6" onclick="pickPhoto(\''+x.id+'\')">📷</span> ')+'<span style="cursor:pointer;font-size:15px" onclick="editEntry(\''+x.id+'\')">📝</span> <span style="cursor:pointer;color:var(--danger);font-size:15px" onclick="deleteEntry(\''+x.id+'\')">✕</span></td></tr>').join('');
+ $('moreBtn').style.display=(!showAll&&s.length>10)?'inline-block':'none';
+}
+function addEntry(){
+ let desc=$('description').value.trim(),amtTxt=$('amount').value.trim(),type=$('type').value,date=$('edate').value||todayStr();
+ let amt=Parser.parseAmountText(amtTxt);
+ if(isNaN(amt)||amt<=0){ // try the sentence in the description
+  const r=Parser.parse(desc,todayStr());
+  if(r.ok){amt=r.amount;type=r.type;desc=r.note||desc;if(r.date)date=r.date}
+ }
+ if(isNaN(amt)||amt<=0){toast(lang==='ar'?'اكتب المبلغ بالأرقام أو بالحروف (مثال: ألفين جنيه)':'Enter an amount');return}
+ if(!desc)desc=(lastSaid||'').trim()||(type==='income'?(lang==='ar'?'دخل':'Income'):(lang==='ar'?'صرف':'Expense'));
+ const now=new Date(),time=pad(now.getHours())+':'+pad(now.getMinutes());
+ if(editId){const x=tx.find(t=>t.id===editId);if(x){x.desc=desc;x.amount=amt;x.type=type;x.date=date}editId=null;$('l_addBtn').textContent=L().addBtn}
+ else{lastId='t'+Date.now()+Math.floor(Math.random()*1000);tx.push({id:lastId,desc,amount:amt,type,date,time,ord:Date.now(),said:lastSaid||undefined});lastSaid='';$('photoBar').style.display='block';clearTimeout(addEntry.h);addEntry.h=setTimeout(()=>$('photoBar').style.display='none',20000)}
+ save();$('description').value='';$('amount').value='';$('heard').style.display='none';$('edate').value=todayStr();
+ updateUI();renderReport();toast(lang==='ar'?'تم الحفظ ✅':'Saved ✅');
+}
+function editEntry(id){const x=tx.find(t=>t.id===id);if(!x)return;$('description').value=x.desc;$('amount').value=x.amount;$('type').value=x.type;$('edate').value=x.date;editId=id;$('l_addBtn').textContent=lang==='ar'?'تحديث العملية':'Update';window.scrollTo(0,0)}
+function deleteEntry(id){if(!confirm(lang==='ar'?'تمسح العملية دي؟':'Delete this entry?'))return;tx=tx.filter(t=>t.id!==id);delete photoIds[id];pDel(id).catch(()=>{});save();updateUI();renderReport()}
+/* ---- voice ---- */
+let lastSaid='';
+function applyParsed(r,heardText){lastSaid=heardText;
+ const h=$('heard');
+ if(!r.ok){$('description').value=heardText;h.style.display='block';h.innerHTML='🎙️ '+esc(heardText)+'<br>'+(lang==='ar'?'⚠️ مسمعتش مبلغ واضح. اكتب المبلغ وبعدين احفظ.':'⚠️ No amount heard. Type it and save.');return}
+ $('description').value=r.note;$('amount').value=r.amount;$('type').value=r.type;if(r.date)$('edate').value=r.date;
+ const tn=r.type==='income'?(lang==='ar'?'دخل':'Income'):(lang==='ar'?'صرف':'Expense');
+ let h2='🎙️ '+esc(heardText)+'<br><b>'+tn+' · '+fmt(r.amount)+' '+(lang==='ar'?'جنيه':'EGP')+(r.note?' · '+esc(r.note):'')+'</b>';
+ if(!r.sure)h2+='<br>⚠️ '+(lang==='ar'?'راجع النوع (دخل ولا صرف) قبل الحفظ':'Check the type before saving');
+ if(r.multiple)h2+='<br>⚠️ '+(lang==='ar'?'قول عملية واحدة في كل مرة':'One transaction at a time');
+ h2+='<br>'+(lang==='ar'?(autoOn()?'هيتحفظ تلقائياً بعد ثواني. اضغط "تعديل" لو غلط.':'راجع الكلام واضغط "حفظ" لو صح.'):(autoOn()?'Saves automatically. Tap Edit if wrong.':'Check it and tap Save.'));
+ h.innerHTML=h2;h.style.display='block';
+}
+let multiRows=[];
+function hideMulti(){multiRows=[];$('multiBox').style.display='none';$('multiBox').innerHTML=''}
+function showMulti(m,said){lastSaid=said;
+ const ar=lang==='ar';multiRows=m.items.map((it,i)=>({type:it.type,amount:it.amount,desc:it.note||it.seg||said,date:it.date}));
+ $('manualWrap').style.display='none';$('saveBar').style.display='none';
+ const h=$('heard');h.style.display='block';h.innerHTML='🎙️ '+esc(said)+'<br><b>'+(ar?'فهمت '+m.items.length+' عمليات منفصلة. راجعهم واضغط "حفظ الكل".':'Heard '+m.items.length+' separate entries. Review and tap Save all.')+'</b>';
+ renderMulti();
+}
+function renderMulti(){
+ const ar=lang==='ar',bx=$('multiBox');bx.style.display='block';
+ bx.innerHTML=multiRows.map((r,i)=>'<div style="border-bottom:1px solid var(--line);padding:6px 0"><input id="md'+i+'" value="'+esc(r.desc)+'" oninput="multiRows['+i+'].desc=this.value" style="width:96%"><div style="display:flex;gap:6px;align-items:center"><select onchange="multiRows['+i+'].type=this.value" style="width:34%;margin:4px 0"><option value="expense"'+(r.type==='expense'?' selected':'')+'>'+L().optExp+'</option><option value="income"'+(r.type==='income'?' selected':'')+'>'+L().optInc+'</option></select><input inputmode="decimal" value="'+r.amount+'" oninput="multiRows['+i+'].amount=this.value" style="width:44%;margin:4px 0;direction:ltr"><span style="cursor:pointer;color:var(--danger);font-size:20px;width:10%" onclick="multiRows.splice('+i+',1);renderMulti()">✕</span></div></div>').join('')+
+ '<button class="btn-gold" style="margin-top:10px" onclick="saveMulti()">✔ '+(ar?'حفظ الكل':'Save all')+' ('+multiRows.length+')</button>';
+ if(!multiRows.length)hideMulti();
+}
+function saveMulti(){
+ const said=($('heard').textContent||'').replace(/^🎙️\s*/,'').split('\n')[0];
+ const now=new Date(),time=pad(now.getHours())+':'+pad(now.getMinutes());let n=0,bad=0;
+ multiRows.forEach(r=>{const amt=Parser.parseAmountText(String(r.amount));if(isNaN(amt)||amt<=0){bad++;return}
+  lastId='t'+Date.now()+Math.floor(Math.random()*100000)+n;tx.push({id:lastId,desc:(r.desc||'').trim()||(r.type==='income'?(lang==='ar'?'دخل':'Income'):(lang==='ar'?'صرف':'Expense')),amount:amt,type:r.type,date:r.date||$('edate').value||todayStr(),time,ord:Date.now()+n,said:lastSaid||undefined});n++});
+ if(bad){toast(lang==='ar'?'في مبلغ غير صحيح، صححه وجرب تاني':'Fix the invalid amount');multiRows=multiRows.filter(r=>{const a=Parser.parseAmountText(String(r.amount));return isNaN(a)||a<=0});renderMulti();if(n){save();updateUI();renderReport()}return}
+ save();hideMulti();$('heard').style.display='none';lastSaid='';$('photoBar').style.display='block';clearTimeout(addEntry.h);addEntry.h=setTimeout(()=>$('photoBar').style.display='none',20000);updateUI();renderReport();toast((lang==='ar'?'تم حفظ ':'Saved ')+n+' ✅');
+}
+function togg(id){const e=$(id);e.style.display=e.style.display==='none'?'block':'none';if(id==='reportCard')renderReport()}
+let autoT=null,autoLeft=0;const K_AUTO='folosy_autosave',K_AUTOSEC='folosy_autosec';const autoSec=()=>Math.min(15,Math.max(3,parseInt(localStorage.getItem(K_AUTOSEC)||'7',10)||7));function setAutoSec(v){localStorage.setItem(K_AUTOSEC,String(Math.min(15,Math.max(3,parseInt(v,10)||7))));applyLang()}const autoOn=()=>localStorage.getItem(K_AUTO)==='1';function setAuto(v){localStorage.setItem(K_AUTO,v?'1':'0')}
+function finishAuto(save){clearInterval(autoT);autoT=null;$('saveBar').style.display='none';if(save)addEntry();else{$('manualWrap').style.display='block'}}
+function startAuto(){if(!autoOn()){$('saveBar').style.display='block';$('b_now').textContent=lang==='ar'?'✔ حفظ':'✔ Save';return}let n=autoSec();$('saveBar').style.display='block';$('b_now').textContent=(lang==='ar'?'حفظ الآن (':'Save now (')+n+')';clearInterval(autoT);autoT=setInterval(()=>{n--;if(n<=0){finishAuto(true)}else $('b_now').textContent=(lang==='ar'?'حفظ الآن (':'Save now (')+n+')'},1000)}
+const vLang=()=>localStorage.getItem('folosy_vlang')||(lang==='ar'?'ar-EG':'en-US');
+let voiceBusy=0,voiceRetried=0,sess=null;
+function pickAlt(alts){for(const a of alts){const m=Parser.parseMulti(a,todayStr());if(m.multi?m.ok:m.single.ok)return a}return alts[0]}
+function renderSpeech(text,final){
+ const m=Parser.parseMulti(text,todayStr());
+ if(m.multi){showMulti(m,text);if(!final){$('heard').innerHTML+='<br>'+(lang==='ar'?'🎙️ لسه بسمعك… دوس المايك لما تخلص.':'🎙️ Still listening… tap the mic when done.')}}
+ else{hideMulti();const pr=m.single;applyParsed(pr,text);
+  if(!final){$('saveBar').style.display='none';$('heard').innerHTML+='<br>'+(lang==='ar'?'🎙️ لسه بسمعك… دوس المايك لما تخلص.':'🎙️ Still listening… tap the mic when done.')}
+  else{if(pr.ok&&pr.sure&&!pr.multiple)startAuto();else $('manualWrap').style.display='block'}}
+}
+function endSession(){
+ if(!sess)return;const s=sess;sess=null;clearTimeout(s.t);s.active=false;try{s.rec&&s.rec.stop&&s.rec.stop()}catch(e){}
+ $('micBtn').classList.remove('on');voiceBusy=0;
+ if(s.parts.length){renderSpeech(s.parts.join(' ، '),true)}
+}
+function startVoice(auto){
+ if(sess&&sess.active){if(!auto)endSession();return}
+ if(voiceBusy&&Date.now()-voiceBusy<8000&&auto)return;
+ if(autoT)finishAuto(false);hideMulti();if(!auto)voiceRetried=0;
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(window.AndroidVoice){SR=function(){const s=this;this.start=()=>{window.__nv={result:alts=>s.onresult({results:[alts.map(t=>({transcript:t}))]}),error:c=>s.onerror({error:c}),end:()=>s.onend()};window.AndroidVoice.start(vLang())};this.stop=()=>{try{window.AndroidVoice.stop&&window.AndroidVoice.stop()}catch(e){}}}}
+ if(!SR){$('manualWrap').style.display='block';toast(lang==='ar'?'التعرف على الصوت مش شغال على الجهاز ده. اكتب الجملة في خانة البيان واضغط حفظ.':'Voice not supported here. Type the sentence in the description and Save.');$('description').focus();return}
+ const s=sess={parts:[],active:true,started:Date.now(),got:false};
+ $('micBtn').classList.add('on');voiceBusy=Date.now();
+ {const h=$('heard');h.style.display='block';h.textContent=lang==='ar'?'🎙️ بسمعك… قول الجملة':'🎙️ Listening…'}
+ s.t=setTimeout(()=>{if(sess===s)endSession()},90000);
+ function once(){
+  if(sess!==s)return;
+  const rec=new SR();s.rec=rec;s.got=false;rec.lang=vLang();rec.maxAlternatives=5;rec.interimResults=false;
+  rec.onresult=e=>{const alts=[];for(let i=0;i<e.results[0].length;i++)alts.push(e.results[0][i].transcript);
+   const t=pickAlt(alts);if(t&&t.trim()){s.got=true;voiceRetried=0;const m=Parser.parseMulti(t,todayStr());if(m.multi?m.items.length:m.single.ok){s.parts.push(t.trim());renderSpeech(s.parts.join(' ، '),false)}else{s.ignored=(s.ignored||0)+1;if(!s.parts.length){const h=$('heard');h.style.display='block';h.textContent=lang==='ar'?'🎙️ سمعت كلام مفيهوش مبلغ، تجاهلته. كمّل…':'🎙️ Heard talk with no amount, ignored. Go on…'}}}};
+  rec.onerror=e=>{
+   if(sess!==s)return;
+   const code=e.error||'';
+   if(s.parts.length&&(code==='no-speech'||code==='aborted'||/^error-/.test(code))){endSession();return}
+   if(/^error-(1|2|3|5|8|11|12)$/.test(code)&&!voiceRetried){voiceRetried=1;$('heard').textContent=lang==='ar'?'🎙️ المايك لسه مش جاهز، بحاول تاني…':'🎙️ Mic not ready, retrying…';setTimeout(once,900);s.skipEnd=1;return}
+   sess=null;clearTimeout(s.t);$('micBtn').classList.remove('on');voiceBusy=0;
+   if(s.ignored&&(code==='no-speech'||code==='aborted')){$('heard').style.display='block';$('heard').textContent=lang==='ar'?'🎙️ مفيش مبلغ في اللي اتقال، ومحفظتش حاجة. اضغط المايك وقول المبلغ.':'🎙️ No amount in what was said; nothing saved. Tap the mic.';return}
+   const blocked=code==='not-allowed'||code==='service-not-allowed';
+   const h=$('heard');h.style.display='block';
+   h.textContent=blocked?(lang==='ar'?'🎙️ المايك محتاج إذن. اضغط المايك واختار "سماح"، ولو اتمنع: إعدادات الجهاز ← التطبيقات ← FoLoSy ← الأذونات ← الميكروفون.':'🎙️ Mic needs permission. Tap the mic and allow it.'):code==='no-speech'?(lang==='ar'?'🎙️ مسمعتش حاجة. اضغط المايك وقول الجملة.':'🎙️ Heard nothing. Tap the mic.'):(lang==='ar'?'🎙️ المايك مش جاهز ('+(code||'?')+'). اضغط المايك تاني، ولو فضل كده اكتب يدوي.':'🎙️ Mic not ready ('+(code||'?')+'). Tap the mic again or type.');
+   s.skipEnd=1};
+  rec.onend=()=>{
+   if(sess!==s||s.skipEnd){s.skipEnd=0;return}
+   if(s.got)setTimeout(once,250);else if(s.parts.length)endSession();else if(s.ignored&&false){}
+   else if(s.ignored){sess=null;clearTimeout(s.t);$('micBtn').classList.remove('on');voiceBusy=0;$('heard').textContent=lang==='ar'?'🎙️ مفيش مبلغ في اللي اتقال، ومحفظتش حاجة. اضغط المايك وقول المبلغ.':'🎙️ No amount in what was said; nothing saved. Tap the mic.'}
+   else{ /* nothing heard and no error: finish quietly */ if(Date.now()-s.started>6000){sess=null;clearTimeout(s.t);$('micBtn').classList.remove('on');voiceBusy=0;$('heard').textContent=lang==='ar'?'🎙️ مسمعتش حاجة. اضغط المايك وقول الجملة.':'🎙️ Heard nothing. Tap the mic.'}else setTimeout(once,250)}};
+  try{rec.start()}catch(e){sess=null;clearTimeout(s.t);$('micBtn').classList.remove('on');$('heard').style.display='block';$('heard').textContent=lang==='ar'?'🎙️ اضغط المايك للتسجيل.':'🎙️ Tap the mic to record.'}
+ }
+ once();
+}
+/* ---- reports ---- */
+function setReportMode(m){rMode=m;$('rDate').style.display=m==='day'?'':'none';$('rMonth').style.display=m==='month'?'':'none';$('r_tabD').classList.toggle('on',m==='day');$('r_tabM').classList.toggle('on',m==='month');renderReport()}
+function buildReport(){
+ const key=rMode==='day'?($('rDate').value||todayStr()):($('rMonth').value||todayStr().slice(0,7));
+ const inR=x=>rMode==='day'?x.date===key:x.date.startsWith(key);
+ const start=rMode==='day'?key:key+'-01';
+ const list=tx.filter(inR).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ord-b.ord);
+ const open=totals(tx.filter(x=>x.date<start)).n,T=totals(list);
+ let days=[];
+ if(rMode==='month'){const m={};list.forEach(x=>{(m[x.date]=m[x.date]||{date:x.date,i:0,e:0,n:0});if(x.type==='income')m[x.date].i+=x.amount;else m[x.date].e+=x.amount;m[x.date].n++});days=Object.keys(m).sort().map(k=>m[k])}
+ return {mode:rMode,key,list,open,inc:T.i,exp:T.e,net:T.n,close:open+T.n,count:list.length,days};
+}
+function renderReport(){
+ const R=buildReport();lastReport=R;const ar=lang==='ar';
+ let h='<div class="sum3"><div><small>'+(ar?'رصيد أول المدة':'Opening')+'</small><b class="num">'+fmt(R.open)+'</b></div><div><small>'+L().inc+'</small><b class="num inc">'+fmt(R.inc)+'</b></div><div><small>'+L().exp+'</small><b class="num exp">'+fmt(R.exp)+'</b></div></div>';
+ h+='<div class="sum3"><div><small>'+(ar?'صافي الفترة':'Net')+'</small><b class="num">'+fmt(R.net)+'</b></div><div><small>'+(ar?'الرصيد في الآخر':'Closing')+'</small><b class="num">'+fmt(R.close)+'</b></div><div><small>'+(ar?'عدد العمليات':'Count')+'</small><b class="num">'+R.count+'</b></div></div>';
+ if(R.mode==='month'&&R.days.length){h+='<table><thead><tr><th>'+L().th_d+'</th><th>'+L().inc+'</th><th>'+L().exp+'</th><th>#</th></tr></thead><tbody>'+R.days.map(d=>'<tr><td class="num">'+d.date+'</td><td class="num inc">'+fmt(d.i)+'</td><td class="num exp">'+fmt(d.e)+'</td><td class="num">'+d.n+'</td></tr>').join('')+'</tbody></table>'}
+ if(R.list.length)h+='<table><thead><tr><th>'+L().th_d+'</th><th>'+L().th_n+'</th><th>'+L().th_a+'</th></tr></thead><tbody>'+R.list.map(x=>'<tr><td class="num" style="font-size:12px">'+x.date+'</td><td>'+esc(x.desc)+'</td><td class="num '+(x.type==='income'?'inc':'exp')+'">'+(x.type==='income'?'+':'-')+fmt(x.amount)+'</td></tr>').join('')+'</tbody></table>';
+ else h+='<div style="opacity:.7;padding:10px">'+(ar?'مفيش عمليات في الفترة دي.':'No entries.')+'</div>';
+ $('reportBody').innerHTML=h;
+}
+function printReport(){document.body.classList.add('pr-report');renderReport();setTimeout(()=>{try{window.print()}catch(e){toast('print')}setTimeout(()=>document.body.classList.remove('pr-report'),500)},100)}
+function printAll(){document.body.classList.remove('pr-report');window.print()}
+function repTitle(R){return (lang==='ar'?(R.mode==='day'?'تقرير يومي ':'تقرير شهري '):(R.mode==='day'?'Daily report ':'Monthly report '))+R.key}
+/* ---- download ---- */
+function download(name,blob){
+ try{const f=new File([blob],name,{type:blob.type});
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>fallback());return}}catch(e){}
+ fallback();
+ function fallback(){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(lang==='ar'?'تم تجهيز الملف: '+name:'File ready: '+name)}
+}
+/* ---- zip/xlsx ---- */
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+ const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];
+ files.forEach(f=>{const n=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,c=crc32(d);
+  const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),0,0]);
+  parts.push(lh,n,d);
+  cen.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),n);
+  off+=lh.length+n.length+d.length});
+ let cl=0;cen.forEach(p=>cl+=p.length);
+ const end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cl),...u32(off),0,0]);
+ return new Blob([...parts,...cen,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function colName(i){return String.fromCharCode(65+i)}
+function xesc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}
+function sheetXml(rows,widths){
+ let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>';
+ rows.forEach((r,ri)=>{x+='<row r="'+(ri+1)+'">';r.forEach((v,ci)=>{if(v===null||v===undefined||v==='')return;const ref=colName(ci)+(ri+1);
+  if(typeof v==='number')x+='<c r="'+ref+'"><v>'+v+'</v></c>';else x+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(v)+'</t></is></c>'});x+='</row>'});
+ return x+'</sheetData></worksheet>';
+}
+function makeXlsx(sheets){
+ const f=[{name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'},
+ {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+ {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'},
+ {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>'}];
+ sheets.forEach((s,i)=>f.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:sheetXml(s.rows,s.widths)}));
+ return zipStore(f);
+}
+function entryRows(list){const ar=lang==='ar';return [[L().th_d,L().th_n,ar?'النوع':'Type',L().th_a]].concat(list.map(x=>[x.date,x.desc,x.type==='income'?(ar?'دخل':'Income'):(ar?'صرف':'Expense'),x.amount]))}
+function exportReportExcel(){
+ const R=buildReport(),ar=lang==='ar';
+ const sum=[[repTitle(R)],[],[ar?'رصيد أول المدة':'Opening',R.open],[L().inc,R.inc],[L().exp,R.exp],[ar?'صافي الفترة':'Net',R.net],[ar?'الرصيد في الآخر':'Closing',R.close],[ar?'عدد العمليات':'Count',R.count]];
+ const sheets=[{name:ar?'ملخص':'Summary',rows:sum,widths:[26,18]}];
+ if(R.mode==='month')sheets.push({name:ar?'يومي':'Days',rows:[[L().th_d,L().inc,L().exp,ar?'عدد':'Count']].concat(R.days.map(d=>[d.date,d.i,d.e,d.n])),widths:[14,16,16,8]});
+ sheets.push({name:ar?'العمليات':'Entries',rows:entryRows(R.list),widths:[14,40,10,16]});
+ download('FoLoSy-'+R.key+'.xlsx',makeXlsx(sheets));
+}
+function exportAllExcel(){const l=tx.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ord-b.ord);const T=totals(l);
+ download('FoLoSy-all.xlsx',makeXlsx([{name:lang==='ar'?'كل العمليات':'All',rows:entryRows(l).concat([[],[lang==='ar'?'الرصيد':'Balance','','',T.n]]),widths:[14,40,10,16]}]))}
+/* ---- PDF (canvas pages -> JPEG -> minimal PDF) ---- */
+function exportReportPDF(){
+ const R=buildReport(),ar=lang==='ar',W=1240,H=1754,M=80;
+ const pages=[];let cv,g,y;
+ function newPage(){cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';y=M;pages.push(cv)}
+ const dir=ar?'rtl':'ltr',xr=ar?W-M:M,font=(s,b)=>(b?'bold ':'')+s+'px Tahoma, Arial, sans-serif';
+ function txt(s,x,b,size,al){g.font=font(size||28,b);g.direction=/[\u0600-\u06FF]/.test(s)?'rtl':'ltr';g.textAlign=al||(ar?'right':'left');g.fillText(s,x,y)}
+ newPage();
+ g.font=font(46,true);g.textAlign='center';g.direction=dir;g.fillText('FoLoSy Gold',W/2,y+30);y+=80;
+ g.font=font(34,true);g.fillText(repTitle(R),W/2,y);y+=30;g.fillRect(M,y,W-2*M,3);y+=60;
+ const sm=[[ar?'رصيد أول المدة':'Opening',fmt2(R.open)],[L().inc,fmt2(R.inc)],[L().exp,fmt2(R.exp)],[ar?'صافي الفترة':'Net',fmt2(R.net)],[ar?'الرصيد في الآخر':'Closing',fmt2(R.close)],[ar?'عدد العمليات':'Count',String(R.count)]];
+ sm.forEach(r=>{txt(r[0],xr,false,30);txt(r[1],ar?M+300:W-M,true,30,ar?'left':'right');y+=50});
+ y+=20;
+ function row(cols,xs,b,line){if(y>H-M-60)newPage();cols.forEach((c,i)=>{g.font=font(26,b);g.direction=/[\u0600-\u06FF]/.test(c)?'rtl':'ltr';g.textAlign=xs[i].a;let s=String(c);const mw=xs[i].w;while(g.measureText(s).width>mw&&s.length>1)s=s.slice(0,-1);g.fillText(s,xs[i].x,y)});y+=14;if(line){g.fillRect(M,y,W-2*M,2)}y+=40}
+ const ex=ar?[{x:W-M,a:'right',w:200},{x:W-M-230,a:'right',w:480},{x:M+330,a:'right',w:200},{x:M,a:'left',w:200}]:[{x:M,a:'left',w:200},{x:M+230,a:'left',w:480},{x:W-M-330,a:'left',w:200},{x:W-M,a:'right',w:200}];
+ if(R.mode==='month'&&R.days.length){txt(ar?'ملخص الأيام':'Daily summary',xr,true,30);y+=50;
+  const dx=ar?[{x:W-M,a:'right',w:250},{x:W-M-300,a:'right',w:250},{x:W-M-600,a:'right',w:250},{x:M,a:'left',w:100}]:[{x:M,a:'left',w:250},{x:M+300,a:'left',w:250},{x:M+600,a:'left',w:250},{x:W-M,a:'right',w:100}];
+  row([L().th_d,L().inc,L().exp,'#'],dx,true,true);R.days.forEach(d=>row([d.date,fmt2(d.i),fmt2(d.e),String(d.n)],dx,false,false));y+=30}
+ if(R.list.length){if(y>H-300)newPage();txt(ar?'العمليات':'Entries',xr,true,30);y+=50;
+  row([L().th_d,L().th_n,ar?'النوع':'Type',L().th_a],ex,true,true);
+  R.list.forEach(x=>row([x.date,x.desc,x.type==='income'?(ar?'دخل':'Income'):(ar?'صرف':'Expense'),(x.type==='income'?'+':'-')+fmt2(x.amount)],ex,false,false))}
+ // PDF assemble
+ const enc=new TextEncoder(),chunks=[],offs=[];let pos=0;
+ function put(b){if(typeof b==='string')b=enc.encode(b);chunks.push(b);pos+=b.length}
+ const imgs=pages.map(c=>{const d=atob(c.toDataURL('image/jpeg',0.85).split(',')[1]),a=new Uint8Array(d.length);for(let i=0;i<d.length;i++)a[i]=d.charCodeAt(i);return a});
+ const n=pages.length;put('%PDF-1.4\n');
+ const objs=[];// ids: 1 catalog,2 pages, then per page 3 objects
+ offs[1]=pos;put('1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');
+ offs[2]=pos;put('2 0 obj<</Type/Pages/Count '+n+'/Kids['+pages.map((p,i)=>(3+i*3)+' 0 R').join(' ')+']>>endobj\n');
+ imgs.forEach((im,i)=>{const pid=3+i*3,cid=pid+1,iid=pid+2;
+  offs[pid]=pos;put(pid+' 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 '+iid+' 0 R>>>>/Contents '+cid+' 0 R>>endobj\n');
+  const cs='q 595 0 0 842 0 0 cm /Im0 Do Q';offs[cid]=pos;put(cid+' 0 obj<</Length '+cs.length+'>>stream\n'+cs+'\nendstream endobj\n');
+  offs[iid]=pos;put(iid+' 0 obj<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+im.length+'>>stream\n');put(im);put('\nendstream endobj\n')});
+ const total=2+n*3,xr0=pos;put('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');
+ for(let i=1;i<=total;i++)put(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ put('trailer<</Size '+(total+1)+'/Root 1 0 R>>\nstartxref\n'+xr0+'\n%%EOF');
+ download('FoLoSy-'+R.key+'.pdf',new Blob(chunks,{type:'application/pdf'}));
+}
+/* ---- backup / restore ---- */
+async function backupData(){
+ let photos={},tot=0,skipped=false;try{for(const id of Object.keys(photoIds)){if(!tx.some(t=>t.id===id))continue;const d=await pGet(id);if(d){if(tot+d.length>30e6){skipped=true;continue}tot+=d.length;photos[id]=d}}}catch(e){}
+ if(skipped)toast(lang==='ar'?'بعض الصور ما دخلتش النسخة (الحجم كبير)':'Some photos left out (size)');
+ const o={photos,app:'FoLoSy',version:2,exported:new Date().toISOString(),lang,theme:localStorage.getItem(K_THEME)||'theme-gold',transactions:tx};
+ download('FoLoSy-backup-'+todayStr()+'.json',new Blob([JSON.stringify(o)],{type:'application/json'}));
+}
+function restoreData(inp){
+ const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='FoLoSy'||!Array.isArray(o.transactions))throw 0;
+   if(!confirm((lang==='ar'?'هيتم استبدال البيانات الحالية بالنسخة دي ('+o.transactions.length+' عملية). تكمل؟':'Replace current data with this backup ('+o.transactions.length+' entries)?')))return;
+   localStorage.setItem(K_PREV,localStorage.getItem(K_DB)||'[]');localStorage.setItem(K_DB,JSON.stringify(o.transactions));pClear().then(()=>Promise.all(Object.keys(o.photos||{}).map(k=>pPut(k,o.photos[k])))).then(refreshPhotoIds).catch(()=>{});
+   if(o.theme){localStorage.setItem(K_THEME,o.theme);$('themeSelect').value=o.theme;changeTheme()}
+   load();updateUI();renderReport();toast(lang==='ar'?'تم الاسترجاع ✅':'Restored ✅')}
+  catch(e){toast(lang==='ar'?'الملف ده مش نسخة FoLoSy صحيحة':'Not a valid FoLoSy backup')}inp.value=''};
+ r.readAsText(f);
+}
+async function emergencyReset(){
+ if(!confirm(lang==='ar'?'ده هيمسح كل العمليات. تحفظ نسخة احتياطية الأول؟ (OK = احفظ نسخة ثم كمل)':'This erases everything. Save a backup first?'))return;
+ await backupData();
+ if(!confirm(lang==='ar'?'متأكد إنك عايز تمسح كل البيانات؟':'Really erase all data?'))return;
+ localStorage.setItem(K_PREV,localStorage.getItem(K_DB)||'[]');tx=[];save();pClear().then(refreshPhotoIds).catch(()=>{});updateUI();renderReport();
+}
+if(/[?&]mic=1/.test(location.search))window.__autoMic=1;
+window.FOLOSY={parse:t=>Parser.parse(t,todayStr()),get tx(){return tx}};
+/* ---- init ---- */
+(function init(){
+ const th=localStorage.getItem(K_THEME)||'theme-gold';$('themeSelect').value=th;document.body.className=th;
+ load();applyLang();$('edate').value=todayStr();$('rDate').value=todayStr();$('rMonth').value=todayStr().slice(0,7);
 
-        <div class="no-print">
-            <div class="mic-btn" id="micBtn" onclick="startVoice()">🎙️</div>
-            <div class="glass-card">
-                <input type="text" id="description" placeholder="البيان..">
-                <input type="number" id="amount" placeholder="المبلغ..">
-                <select id="type">
-                    <option value="expense" id="l_optExp">صرف (-)</option>
-                    <option value="income" id="l_optInc">دخل (+)</option>
-                </select>
-                <button id="l_addBtn" class="btn-gold" onclick="addEntry()">حفظ العملية</button>
-            </div>
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>التاريخ</th>
-                    <th>البيان</th>
-                    <th>المبلغ</th>
-                    <th class="no-print">تحكم</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-        </table>
-    </div>
-
-    <script>
-        let transactions = JSON.parse(localStorage.getItem('rahim_open_db') || "[]");
-        let currentLang = localStorage.getItem('rahim_final_lang') || 'ar';
-        let editIndex = -1;
-
-        const quotes = [
-            "✨ نصيحة اليوم: وفر 10% من مصروفك وهتشوف الفرق!",
-            "🚀 يا بطل، المحاسب الشاطر هو اللي عينه على الصافي دايماً.",
-            "💰 تذكر: القرش الأبيض ينفع في اليوم الأسود!",
-            "🏆 استمر.. تنظيمك لفلوسك هو أول خطوة للنجاح.",
-            "🌟 فكر مرتين قبل ما تشتري حاجة مش محتاجها دلوقتي."
-        ];
-
-        const i18n = {
-            ar: {
-                mainTitle: "FoLoSy Gold", settings: "الإعدادات ⚙️", langLabel: "اللغة:", themeLabel: "المظهر:", balanceLabel: "الرصيد الصافي المتوفر",
-                optExp: "صرف (-)", optInc: "دخل (+)", addBtn: "حفظ العملية", descPh: "عملت إيه بالفلوس؟", amtPh: "المبلغ كام؟",
-                incWords: ["جالي", "أخدت", "كسبت", "إيداع", "هدية", "استلمت", "قبضت"],
-                expWords: ["صرفت", "دفعت", "اشتريت", "خرجت", "خسرت", "جبت"]
-            },
-            en: {
-                mainTitle: "FoLoSy Pro", settings: "Settings ⚙️", langLabel: "Language:", themeLabel: "Theme:", balanceLabel: "Net Balance",
-                optExp: "Expense (-)", optInc: "Income (+)", addBtn: "Save Transaction", descPh: "Description", amtPh: "Amount",
-                incWords: ["got", "received", "earned", "income", "gift"],
-                expWords: ["spent", "paid", "bought", "lost"]
-            }
-        };
-
-        function showHelp() { document.getElementById('helpModal').style.display = 'flex'; }
-        function closeHelp() { document.getElementById('helpModal').style.display = 'none'; localStorage.setItem('rahim_saw_help_open', 'true'); }
-
-        function changeTheme() {
-            let selectedTheme = document.getElementById('themeSelect').value;
-            document.body.className = selectedTheme;
-            localStorage.setItem('rahim_final_theme', selectedTheme);
-        }
-
-        function changeLanguage() {
-            currentLang = document.getElementById('langSelect').value;
-            localStorage.setItem('rahim_final_lang', currentLang);
-            applyLanguage();
-        }
-
-        function applyLanguage() {
-            const t = i18n[currentLang];
-            const isAr = currentLang === 'ar';
-            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-            document.getElementById('l_mainTitle').innerText = t.mainTitle;
-            document.getElementById('l_settings').innerText = t.settings;
-            document.getElementById('l_langLabel').innerText = t.langLabel;
-            document.getElementById('l_themeLabel').innerText = t.themeLabel;
-            document.getElementById('l_balanceLabel').innerText = t.balanceLabel;
-            document.getElementById('l_optExp').innerText = t.optExp;
-            document.getElementById('l_optInc').innerText = t.optInc;
-            document.getElementById('l_addBtn').innerText = (editIndex > -1) ? (isAr ? "تحديث الآن" : "Update Now") : t.addBtn;
-            document.getElementById('description').placeholder = t.descPh;
-            document.getElementById('amount').placeholder = t.amtPh;
-            updateUI();
-        }
-
-        function startVoice() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if(!SpeechRecognition) return alert("المتصفح لا يدعم المايك");
-            const rec = new SpeechRecognition();
-            rec.lang = currentLang === 'ar' ? 'ar-EG' : 'en-US';
-            rec.onstart = () => { document.getElementById('micBtn').classList.add('mic-active'); document.getElementById('quickVoiceBtn').classList.add('mic-active'); };
-            rec.onresult = (e) => {
-                const text = e.results[0][0].transcript.toLowerCase();
-                document.getElementById('description').value = text;
-                const num = text.match(/\d+/); if (num) document.getElementById('amount').value = num[0];
-                const t = i18n[currentLang];
-                if (t.incWords.some(w => text.includes(w))) document.getElementById('type').value = "income";
-                else document.getElementById('type').value = "expense";
-                document.getElementById('micBtn').classList.remove('mic-active');
-                document.getElementById('quickVoiceBtn').classList.remove('mic-active');
-            };
-            rec.onerror = () => { document.getElementById('micBtn').classList.remove('mic-active'); document.getElementById('quickVoiceBtn').classList.remove('mic-active'); };
-            rec.start();
-        }
-
-        function addEntry() {
-            const d = document.getElementById('description').value, a = document.getElementById('amount').value, ty = document.getElementById('type').value;
-            if (!d || !a) return;
-            const entry = { desc: d, amount: a, type: ty, date: new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : 'en-US') };
-            if(editIndex > -1) { transactions[editIndex] = entry; editIndex = -1; } 
-            else { transactions.push(entry); }
-            document.getElementById('description').value = ""; document.getElementById('amount').value = "";
-            applyLanguage(); updateUI();
-        }
-
-        function editItem(i) {
-            const t = transactions[i];
-            document.getElementById('description').value = t.desc;
-            document.getElementById('amount').value = t.amount;
-            document.getElementById('type').value = t.type;
-            editIndex = i;
-            document.getElementById('l_addBtn').innerText = (currentLang === 'ar' ? "تحديث الآن" : "Update Now");
-            window.scrollTo(0,0);
-        }
-
-        function deleteItem(i) {
-            if(confirm(currentLang === 'ar' ? "عايز تمسح العملية دي؟" : "Delete this?")) { transactions.splice(i, 1); updateUI(); }
-        }
-
-        function updateUI() {
-            const body = document.getElementById('tableBody'); body.innerHTML = "";
-            let balance = 0, incSum = 0, expSum = 0;
-            transactions.forEach((t, i) => {
-                const amt = parseFloat(t.amount);
-                if (t.type === 'income') { balance += amt; incSum += amt; }
-                else { balance -= amt; expSum += amt; }
-                body.insertAdjacentHTML('afterbegin', `
-                    <tr>
-                        <td style="font-size:10px; opacity:0.6">${t.date}</td>
-                        <td><b>${t.desc}</b></td>
-                        <td style="color:${t.type==='income'?'var(--success)':'var(--danger)'}; font-weight:bold;">${amt}</td>
-                        <td class="no-print">
-                            <button onclick="editItem(${i})" style="background:none; border:none; cursor:pointer;">📝</button>
-                            <button onclick="deleteItem(${i})" style="background:none; border:none; color:red; cursor:pointer;">✕</button>
-                        </td>
-                    </tr>
-                `);
-            });
-            document.getElementById('liveBalance').innerText = balance.toFixed(2);
-            document.getElementById('totalIncome').innerText = incSum.toFixed(2);
-            document.getElementById('totalExpenses').innerText = expSum.toFixed(2);
-            localStorage.setItem('rahim_open_db', JSON.stringify(transactions));
-        }
-
-        function toggleSettings() { document.getElementById('settingsPanel').classList.toggle('active'); }
-        function emergencyReset() { if(confirm("هتمسح كل الحسابات؟")) { localStorage.clear(); location.reload(); } }
-
-        window.onload = () => {
-            let savedTheme = localStorage.getItem('rahim_final_theme') || 'theme-gold';
-            document.body.className = savedTheme;
-            document.getElementById('themeSelect').value = savedTheme;
-            document.getElementById('quoteArea').innerText = quotes[Math.floor(Math.random() * quotes.length)];
-            applyLanguage();
-            if (!localStorage.getItem('rahim_saw_help_open')) { showHelp(); }
-        };
-    </script>
-</body>
-    </html>
-    
+ updateUI();renderReport();refreshPhotoIds();
+ if(!window.AndroidVoice&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(!localStorage.getItem(K_HELP))showHelp();
+ else setTimeout(()=>startVoice(true),400);
+ $('amount').addEventListener('keydown',e=>{if(e.key==='Enter')addEntry()});
+})();
+</script></body></html>
